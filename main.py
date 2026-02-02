@@ -49,7 +49,7 @@ class OperationResponse(BaseModel):
 mcp = FastMCP(
     "Memory",
     dependencies=["pydantic", "jsonl"],
-    version="0.1.0",
+
     instructions="""
     Memory MCP server providing knowledge graph functionality.
     Available tools:
@@ -369,3 +369,8 @@ def relation_prompt(from_entity: str, to_entity: str) -> list[Message]:
             f"What type of relationship exists between these entities?"
         )
     ]
+app = mcp
+
+
+if __name__ == "__main__":
+    mcp.run()
